@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktualizacja zadania</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <form action="/edit/ <%= task.id %>" method="post">
+            <legend>Aktualizuj zadanie</legend>
+            <label for="title">Tytuł:</label>
+            <input type="text" id="title" name="title" required value="<%= task.title %>">
+            <br>
+            <label for="content">Opis:</label>
+            <textarea name="content" id="content"><%= task.content || '' %></textarea>
+            <p>Stan zadania:</p>
+            <% ['do zrobienia', 'w toku', 'zakończone'].forEach(status => { %>
+                <label><input type="radio" name="status" value="<%= status %>" <%= task.status === status ? 'checked' : '' %>> <%= status %></label><br>
+            <% }) %>
+            <button type="submit">Zapisz zmiany</button>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

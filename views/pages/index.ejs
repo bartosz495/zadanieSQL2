@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="public.css">
+    <title>Lista zadań</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+      <% if (Tasks.length === 0) { %>
+        <p>Lista jest pusta. Dodaj swoje pierwsze zadanie.</p>
+      <% } else { %>
+        <div class="notes">
+        <% Tasks.forEach(Task => { %>
+          <div class="note">
+            <h2><%= Task.title %></h2>
+            <h3>Status: <%= Task.status %></h3>
+            <p><%= Task.content %></p>
+          </div>
+          <form action="/delete/<%= Task.id %>" method="get"><button>Usuń zadanie</button></form>
+          <form action="/edit/<%= Task.id %>" method="get"><button>Edytuj szczegóły</button></form>
+        <% }) %>
+        </div>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>
